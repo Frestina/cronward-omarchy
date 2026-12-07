@@ -3,6 +3,7 @@ import QtQuick.Layouts
 import Quickshell
 import Quickshell.Io
 import qs.Commons
+import qs.Commons as Commons
 import qs.Ui
 import "CronwardView.js" as View
 
@@ -102,9 +103,9 @@ Panel {
 
   // Warnings in the theme's orange (or yellow), which the shell's palette
   // lacks; its accent can be any hue, red included.
-  property color warnColor: Color.accent
+  property color warnColor: Commons.Color.accent
   // "On cronward" in the theme's green, else color2, else the accent.
-  property color okColor: Color.accent
+  property color okColor: Commons.Color.accent
 
   readonly property string caption: {
     if (page === "workflows")
@@ -347,7 +348,7 @@ Panel {
   }
 
   function levelColor(level) {
-    if (level === "bad") return Color.urgent
+    if (level === "bad") return Commons.Color.urgent
     if (level === "warn") return root.warnColor
     if (level === "ok") return root.barForeground
     return root.dim(0.45)
@@ -357,8 +358,8 @@ Panel {
   // or the accent for one the theme lacks.
   function loadWarnColor(raw) {
     var found = View.themeColors(raw)
-    root.warnColor = found.warn || Color.accent
-    root.okColor = found.ok || Color.accent
+    root.warnColor = found.warn || Commons.Color.accent
+    root.okColor = found.ok || Commons.Color.accent
   }
 
   onOpenedChanged: {
@@ -446,7 +447,7 @@ Panel {
 
   FileView {
     id: themeColors
-    path: Color.currentThemePath + "/colors.toml"
+    path: Commons.Color.currentThemePath + "/colors.toml"
     printErrors: false
     onLoaded: root.loadWarnColor(text())
     onLoadFailed: root.loadWarnColor("")
@@ -455,7 +456,7 @@ Panel {
   // A theme switch reaches the shell's palette over IPC, without a file
   // change to watch; read the new theme when the palette changes.
   Connections {
-    target: Color
+    target: Commons.Color
     function onAccentChanged() { themeColors.reload() }
     function onUrgentChanged() { themeColors.reload() }
     function onBackgroundChanged() { themeColors.reload() }
@@ -490,7 +491,7 @@ Panel {
     }
     slotSize: Style.bar.iconSlot * (mark !== "" ? 1.1 + 0.5 * mark.length : 1)
     active: root.level !== "quiet"
-    activeColor: root.level === "bad" ? Color.urgent : root.warnColor
+    activeColor: root.level === "bad" ? Commons.Color.urgent : root.warnColor
     // Quiet only when cronward said every job passed and the main machine ticks.
     dimmed: root.allPassed && !(root.view && root.view.running)
     tooltipText: root.opened ? "" : (root.view ? root.view.tooltip : "cronward")
@@ -643,7 +644,7 @@ Panel {
               + root.currentAction.job + "…" : root.statusNote
             wrapMode: Text.Wrap
             color: root.acting ? root.dim(0.7) : root.statusNoteLevel === "ok" ? root.okColor
-              : root.statusNoteLevel === "bad" ? Color.urgent : root.warnColor
+              : root.statusNoteLevel === "bad" ? Commons.Color.urgent : root.warnColor
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.caption
           }
@@ -655,7 +656,7 @@ Panel {
             textFormat: Text.PlainText
             text: root.view ? root.view.message : ""
             wrapMode: Text.Wrap
-            color: root.view && root.view.kind === "error" ? Color.urgent
+            color: root.view && root.view.kind === "error" ? Commons.Color.urgent
               : root.view && root.view.kind === "nojobs" ? root.dim(0.7) : root.warnColor
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.bodySmall
@@ -882,7 +883,7 @@ Panel {
               width: busyTrack.width * 0.3
               height: busyTrack.height
               radius: height / 2
-              color: Color.accent
+              color: Commons.Color.accent
 
               SequentialAnimation on x {
                 running: busyTrack.visible && !Style.reduceMotion
@@ -928,7 +929,7 @@ Panel {
                 text: root.acting ? "Removing " + root.currentAction.job + "…" : root.statusNote
                 wrapMode: Text.Wrap
                 color: root.acting ? root.dim(0.7) : root.statusNoteLevel === "ok" ? root.okColor
-                  : root.statusNoteLevel === "bad" ? Color.urgent : root.warnColor
+                  : root.statusNoteLevel === "bad" ? Commons.Color.urgent : root.warnColor
                 font.family: root.bar.fontFamily
                 font.pixelSize: Style.font.caption
               }
@@ -958,7 +959,7 @@ Panel {
               wrapMode: Text.Wrap
               color: !root.pickerView || root.pickerView.kind === "list" ? root.dim(0.7)
                 : root.pickerView.kind === "error" || root.pickerView.kind === "missing"
-                  || root.pickerView.kind === "outdated" ? Color.urgent
+                  || root.pickerView.kind === "outdated" ? Commons.Color.urgent
                 : root.warnColor
               font.family: root.bar.fontFamily
               font.pixelSize: Style.font.bodySmall
@@ -1542,7 +1543,7 @@ Panel {
             color: root.addProblem === "" && root.addOutcome
               && (root.addOutcome.kind === "missing" || root.addOutcome.kind === "unreachable"
                 || root.addOutcome.kind === "outdated")
-              ? Color.urgent : root.warnColor
+              ? Commons.Color.urgent : root.warnColor
             font.family: root.bar.fontFamily
             font.pixelSize: Style.font.caption
           }
