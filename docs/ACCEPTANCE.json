@@ -1,30 +1,31 @@
 {
   "status": "passed",
-  "input_commit": "a527f68bbe1a3932577e43943447a517e9b27606",
-  "date": "2026-11-19",
-  "platform": "Arch Linux, Omarchy 4.5.0-3, Hyprland 0.56.2, Quickshell 0.3.2 (r7), Node.js 22.23.3. This laptop (one 2560x1600 monitor at scale 2), with the widget linked from the checkout, as a viewer of the main machine, both on cronward v0.2.3. The main machine runs Omarchy 4.0.6-1.",
-  "omarchy_version": "4.5.0-3",
+  "input_commit": "24017692fa548b46b58a022d1b8e14484a0548db",
+  "date": "2026-12-08",
+  "platform": "Arch Linux, Omarchy 4.6.0-1 (Qt 6.12.1), Hyprland 0.57.2, Quickshell 0.3.2 (r7), Node.js 26.13.1. This laptop (one 2560x1600 monitor at scale 2), with the widget linked from the checkout, as a viewer of the main machine, both on cronward v0.2.3.",
+  "omarchy_version": "4.6.0-1",
   "commands": [
-    "On the main machine (by the user): cronward v0.2.3 installed, then a tick on v0.2.3",
-    "cronward --version on the laptop (cronward 0.2.3), and cronward --on <main machine> doctor (cronward 0.2.3 there)",
-    "cronward status --host <main machine> --json on the laptop through the widget's processArgv(), and after the tick cronward watch <main machine> and cronward status --host <main machine> --json",
+    "qmllint -I \"$OMARCHY_PATH/shell\" Cronward.qml, before and after the change",
     "./tests/run, on the laptop",
     "omarchy plugin validate <checkout>",
     "python3 <omarchy-plugin-test>/scripts/check_plain_text.py <checkout>",
-    "demo/run with the states cronward-old, workflows-main-old and add-main-old",
-    "By hand on the laptop, on real data (by the user): Check now and Workflows in the bar's popup"
+    "omarchy restart shell, then omarchy-shell shell rescanPlugins and omarchy plugin list --json, and the shell's log",
+    "demo/run with the states cronward-old and timeout",
+    "cronward --version on the laptop (cronward 0.2.3), and cronward status --host <main machine> --json with the widget's host setting",
+    "By hand on the laptop, on real data (by the user): the widget in the bar's popup"
   ],
   "results": [
-    "A tick ran on the main machine on cronward v0.2.3, with no tick error.",
-    "On the laptop, the widget's command path, with its version check, ran cronward v0.2.3 and read the main machine's status with its job and no viewer error. `--on` to the main machine passed cronward's own check of the far side's version.",
-    "Portable checks (87 tests) pass, including tests/gate.test.mjs; the Omarchy validator and the plain-text check pass.",
-    "The demo states showed the refusals: cronward 0.2.2 here shows `cronward too old` with the commands that update it, and a main machine on cronward 0.2.1 shows the same in red in the picker and the add form, naming the main machine.",
-    "Check now and Workflows worked by hand on real data, the latter through `cronward --on`."
+    "Before the change qmllint resolved Color.accent and Color.currentThemePath against Qt 6.12's QQuickColor; after it, no Color reference is unqualified and qmllint gives no errors and no QQuickColor warning.",
+    "Portable checks (87 tests) pass; the Omarchy validator and the plain-text check pass.",
+    "After a shell restart the plugin is listed and enabled, and the shell's log has no QML warning or error from the widget.",
+    "The demo states showed the theme's colours through Commons.Color: the warning colour from colors.toml and the theme's urgent colour.",
+    "The status the widget reads came back with the main machine's job, a recent tick and no viewer or tick error.",
+    "The user checked the widget in the bar on real data and it worked."
   ],
   "limitations": [
-    "Only Check now and Workflows were tried by hand on v0.2.3; Add job, Run now, Remove, Config and Set up with agent run the same checked command path but were not clicked. The install, update and removal were last run for v0.2.0 (this file at 597b8ff).",
-    "A cronward too old here or on the main machine was seen only with the demo's fake cronward, not with a real old install.",
-    "The desktop was reinstalled and has neither cronward nor the widget, so this run is on the laptop only.",
-    "The limitations listed for v0.2.0 still hold."
+    "The change only qualifies Color as Commons.Color; the command path, the version check and the buttons did not change since v0.2.3 (this file at ed860a0).",
+    "The qmllint warnings that remain come from qmllint not resolving the shell's qs.* modules from that import path; they were there before the change too.",
+    "Only this laptop on Omarchy 4.6.0 was tried; the main machine was not touched, and an Omarchy before 4.5 was not tried with this commit.",
+    "The install, update and removal were last run for v0.2.0 (this file at 597b8ff), and the limitations listed for v0.2.0 still hold."
   ]
 }
