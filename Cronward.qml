@@ -489,7 +489,11 @@ Panel {
     Component.onCompleted: {
       if (hasLabel) button.labelText = Qt.binding(function() { return button.mark })
     }
-    slotSize: Style.bar.iconSlot * (mark !== "" ? 1.1 + 0.5 * mark.length : 1)
+    // Room for the mark. From Omarchy 4.6 the shell widens the slot by the
+    // label itself (labelExtent), so widening here too left a gap beside the
+    // icon; an older shell keeps the slot an icon wide, so widen it here.
+    readonly property bool shellWidens: "labelExtent" in button
+    slotSize: Style.bar.iconSlot * (mark !== "" && !shellWidens ? 1.1 + 0.5 * mark.length : 1)
     active: root.level !== "quiet"
     activeColor: root.level === "bad" ? Commons.Color.urgent : root.warnColor
     // Quiet only when cronward said every job passed and the main machine ticks.
