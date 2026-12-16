@@ -1,31 +1,29 @@
 {
   "status": "passed",
-  "input_commit": "24017692fa548b46b58a022d1b8e14484a0548db",
-  "date": "2026-12-08",
-  "platform": "Arch Linux, Omarchy 4.6.0-1 (Qt 6.12.1), Hyprland 0.57.2, Quickshell 0.3.2 (r7), Node.js 26.13.1. This laptop (one 2560x1600 monitor at scale 2), with the widget linked from the checkout, as a viewer of the main machine, both on cronward v0.2.3.",
-  "omarchy_version": "4.6.0-1",
+  "input_commit": "d75a04d54bebd7fafe996b88b32854efaffc0ffa",
+  "date": "2026-12-16",
+  "platform": "Arch Linux, Omarchy 4.6.1-1 (Qt 6.12.1), Hyprland 0.57.2, Quickshell 0.3.2 (r7), Node.js 22.23.5. This laptop (one 2560x1600 monitor at scale 2), with the widget linked from the checkout, as a viewer of the main machine, both on cronward v0.2.3.",
+  "omarchy_version": "4.6.1-1",
   "commands": [
-    "qmllint -I \"$OMARCHY_PATH/shell\" Cronward.qml, before and after the change",
     "./tests/run, on the laptop",
     "omarchy plugin validate <checkout>",
     "python3 <omarchy-plugin-test>/scripts/check_plain_text.py <checkout>",
+    "qmllint -I \"$OMARCHY_PATH/shell\" Cronward.qml",
     "omarchy restart shell, then omarchy-shell shell rescanPlugins and omarchy plugin list --json, and the shell's log",
-    "demo/run with the states cronward-old and timeout",
     "cronward --version on the laptop (cronward 0.2.3), and cronward status --host <main machine> --json with the widget's host setting",
-    "By hand on the laptop, on real data (by the user): the widget in the bar's popup"
+    "By hand on the laptop, on real data (by the user): the bar icon and the widget in the bar's popup"
   ],
   "results": [
-    "Before the change qmllint resolved Color.accent and Color.currentThemePath against Qt 6.12's QQuickColor; after it, no Color reference is unqualified and qmllint gives no errors and no QQuickColor warning.",
-    "Portable checks (87 tests) pass; the Omarchy validator and the plain-text check pass.",
-    "After a shell restart the plugin is listed and enabled, and the shell's log has no QML warning or error from the widget.",
-    "The demo states showed the theme's colours through Commons.Color: the warning colour from colors.toml and the theme's urgent colour.",
-    "The status the widget reads came back with the main machine's job, a recent tick and no viewer or tick error.",
-    "The user checked the widget in the bar on real data and it worked."
+    "Portable checks (87 tests) pass; the Omarchy validator exits 0 and the plain-text check passes.",
+    "qmllint gives no errors and no QQuickColor warning.",
+    "After a shell restart the plugin is listed and enabled, and the shell's log has no QML warning or error from the widget; its only line about the plugin is the scanner's note that the linked checkout is outside the config folder.",
+    "The status the widget reads came back with the main machine's job, a recent tick and no tick error.",
+    "The user checked the bar icon (no extra gap beside the count) and the popup on real data, and it worked."
   ],
   "limitations": [
-    "The change only qualifies Color as Commons.Color; the command path, the version check and the buttons did not change since v0.2.3 (this file at ed860a0).",
-    "The qmllint warnings that remain come from qmllint not resolving the shell's qs.* modules from that import path; they were there before the change too.",
-    "Only this laptop on Omarchy 4.6.0 was tried; the main machine was not touched, and an Omarchy before 4.5 was not tried with this commit.",
+    "Since v0.2.4 (this file at 8dba982) the only runtime change is aedbac9: the bar icon's slot is widened only when the shell lacks labelExtent. The command path, the version check and the buttons did not change.",
+    "The 4.5.0 path of that change (shell without labelExtent) was checked from the 4.5.0 package's source, not run on Omarchy 4.5.",
+    "Only this laptop on Omarchy 4.6.1 was tried; the main machine was not touched, and several monitors were not tried (issue #9 is open and unchanged).",
     "The install, update and removal were last run for v0.2.0 (this file at 597b8ff), and the limitations listed for v0.2.0 still hold."
   ]
 }
